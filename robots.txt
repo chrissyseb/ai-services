@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /
+Disallow:
 
-Sitemap: https://chrissyseb.github.io/ai-services/sitemap.xml
+Sitemap: https://chrissyseb.github.io/ai-services/sitemap-index.xml
