@@ -120,7 +120,7 @@ header :is(nav a,.btn){min-height:44px;display:inline-flex;align-items:center}
 header a[href*="ai-services"] :is(small,span):last-child{font-size:13px;letter-spacing:0;text-transform:none;font-family:var(--sans)}
 .b-url,#s-url{font-size:14px!important}
 .chat-log{height:auto;min-height:120px;max-height:320px}
-#p-f{background:#1a1230 url(/ai-services/media/game-bg.webp) center/cover}
+#p-f{background:radial-gradient(90% 60% at 50% 104%,#ff9a4d 0,#d6533f 32%,#0000 72%),radial-gradient(1.5px 1.5px at 18% 22%,#fff 99%,#0000),radial-gradient(1.5px 1.5px at 71% 14%,#fff 99%,#0000),radial-gradient(1px 1px at 43% 34%,#fff 99%,#0000),radial-gradient(1px 1px at 88% 38%,#fff 99%,#0000),linear-gradient(180deg,#170f33,#3b1f5c 55%,#7a2f5c)}
 @media(min-width:1100px){.vwall{width:min(calc(100vw - 72px),1720px);margin-left:50%;transform:translateX(-50%);gap:14px}}
 .footer{padding-bottom:88px}.site-end .ind,.site-end .wa{opacity:0;pointer-events:none}.wa,.ind{transition:opacity .25s}
 @media(max-width:820px){.ind{display:none}}

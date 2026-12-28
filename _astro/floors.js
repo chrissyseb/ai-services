@@ -2,12 +2,16 @@
 var $=function(i){return document.getElementById(i)},all=function(q,r){return[].slice.call((r||document).querySelectorAll(q))},RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var fls=all('.fl');
+/* lighter posters and loops at every size + posters only load as they come near */
+var PVS=all('video[data-poster]');
+function pset(v){v.poster=v.dataset.posterM||v.dataset.poster;v.removeAttribute('data-poster')}
+if('IntersectionObserver'in window){var pio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pset(e.target);pio.unobserve(e.target)}})},{rootMargin:'500px 0px'});PVS.forEach(function(v){pio.observe(v)})}else PVS.forEach(pset);
 /* doors: closed only while this script is alive to open them */
 if('IntersectionObserver'in window&&!RM){document.documentElement.classList.add('floors-js');
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.closest('.fl').classList.add('open');io.unobserve(e.target)}})},{rootMargin:'0px 0px -22% 0px'});
  fls.forEach(function(f){io.observe(f.querySelector('.fl-h'));io.observe(f.querySelector('.fl-car'))})}
 /* loops play only while they can be seen */
-var vio='IntersectionObserver'in window&&new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.loop;v.play().catch(function(){})}else v.pause()})},{threshold:.25});
+var vio='IntersectionObserver'in window&&new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.getAttribute('src'))v.src=v.dataset.loopM||v.dataset.loop;v.play().catch(function(){})}else v.pause()})},{threshold:.3});
 if(vio&&!RM)all('video[data-loop]').forEach(function(v){vio.observe(v)});
 /* floor display */
 var ind=$('ind'),last=0,tick=0;function where(){tick=0;var y=innerHeight*.5,c=null;fls.forEach(function(f){var r=f.getBoundingClientRect();if(r.top<y&&r.bottom>y)c=f});$('ind-n').textContent=c?c.dataset.floor:scrollY<innerHeight*.6?'G':'★';$('ind-t').textContent=c?c.dataset.name:'Hire me';ind.classList.toggle('on',scrollY>innerHeight*.6);if(Math.abs(scrollY-last)>4)ind.classList.toggle('down',scrollY<last);last=scrollY}
