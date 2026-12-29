@@ -1,0 +1,34 @@
+/* Enquiry form in the Hire me section: same dark card, fields and pills as the price panel. */
+.end .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;align-items:center}
+.end .enq{background:#14181a;border-radius:18px;padding:clamp(20px,3vw,36px);min-width:0;color-scheme:dark;box-shadow:inset 0 0 0 1px #ffffff14}
+.enq[hidden]{display:none}
+.enq h3{font:400 clamp(27px,2.4vw,34px)/1.15 var(--serif);color:#f5f2ea;margin:0 0 20px}
+.enq-fields{display:grid;gap:16px}
+.end .enq p,.enq fieldset{margin:0;padding:0;border:0;min-width:0;max-width:none;font-size:15px;line-height:1.45}
+.enq :is(.enq-f>label:not(.enq-tick),legend){display:block;color:#f5f2ea;font:500 15px/1.4 var(--sans);margin:0 0 7px;padding:0}
+.enq :is(input:not([type=radio]):not([type=checkbox]),textarea){display:block;width:100%;box-sizing:border-box;min-height:48px;background:#0b0d0e;color:#f5f2ea;border:1px solid #6b7478;border-radius:10px;padding:11px 14px;font:400 16px/1.45 var(--sans)}
+.enq textarea{resize:vertical;min-height:112px}
+.enq-chips{display:flex;flex-wrap:wrap;gap:8px}
+.enq-chip{position:relative;cursor:pointer}
+.enq-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.enq-chip span{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;padding:8px 16px;border:1px solid #6b7478;border-radius:999px;color:#f5f2ea;font:500 15px/1.2 var(--sans)}
+.enq-chip input:checked+span{background:#c2410c;border-color:#c2410c;color:#fff}
+.enq-chip input:focus-visible+span{outline:3px solid #ff8a48;outline-offset:3px}
+.enq-tick{display:flex;align-items:center;gap:12px;min-height:44px;color:#cfc6b7;font-size:15px;cursor:pointer}
+.enq-tick input{width:24px;height:24px;flex:none;margin:0;accent-color:#c2410c}
+.enq-err{display:block;color:#ffb27f;font:500 14px/1.4 var(--sans);margin-top:6px}
+.enq-err:empty{display:none}
+.enq [aria-invalid=true]:is(input,textarea){border-color:#ffb27f}
+.enq [aria-invalid=true] .enq-chip span{border-color:#ffb27f}
+.enq-go{width:100%;min-height:52px;font-size:16px}
+.enq-go:disabled{opacity:.7;cursor:progress}
+.enq-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.enq-note:not(:empty){margin-top:18px}
+.end .enq .enq-note p{color:#f5f2ea;font-size:18px;line-height:1.5}
+.enq-note .btn{margin-top:14px;min-height:50px}
+.enq.sent :is(h3,.enq-fields){display:none}
+.enq :is(input,textarea,button){scroll-margin:96px 0 24px}
+.enq.sent .enq-note{margin-top:0}
+/* the floating buttons must not sit on top of the form */
+.enq-on .wa,.enq-on .ind{opacity:0!important;pointer-events:none!important}
+@media (min-width:960px){.end .wrap{grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(40px,5vw,80px)}.end .end-say h2{font-size:clamp(46px,5.6vw,80px)}}
